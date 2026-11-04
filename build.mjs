@@ -355,9 +355,11 @@ ${p.tags.map((t) => `      <category>${esc(t)}</category>`).join("\n")}
 write("rss.xml", rss);
 
 // [path, lastmod]. Noindexed pages stay out: a sitemap should list only pages meant to rank.
+// Third item: images on that page, for Google Images discovery (image:loc is the only tag Google still reads).
+const HERO_IMAGES = ["hero-canton", "hero-mountains", "hero-r8"].map((n) => `${SITE}/images/${n}.jpg`);
 const urls = [
-  ["/", gitDate("index.html")],
-  ["/zh", gitDate("zh.html")],
+  ["/", gitDate("index.html"), HERO_IMAGES],
+  ["/zh", gitDate("zh.html"), HERO_IMAGES],
   ["/blog", latest(...posts.map((p) => p.modified))],
   ...pages.filter((p) => !p.meta.noindex).map((p) => [`/${p.slug}`, gitDate(`content/pages/${p.f}`)]),
   ...posts.map((p) => [`/blog/${p.slug}`, p.modified]),
@@ -365,10 +367,13 @@ const urls = [
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
   .map(
-    ([u, lastmod]) => `  <url>\n    <loc>${SITE}${u}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}  </url>`,
+    ([u, lastmod, imgs = []]) =>
+      `  <url>\n    <loc>${SITE}${u}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}${imgs
+        .map((i) => `    <image:image><image:loc>${i}</image:loc></image:image>\n`)
+        .join("")}  </url>`,
   )
   .join("\n")}
 </urlset>
