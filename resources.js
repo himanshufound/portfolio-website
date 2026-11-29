@@ -1,3 +1,17 @@
+const savedEmailKey = "resource-email";
+const emailFields = document.querySelectorAll(".resource-form input[name=email]");
+let savedEmail = "";
+
+try {
+  savedEmail = localStorage.getItem(savedEmailKey) ?? "";
+} catch {
+  // The form still works when browser storage is unavailable.
+}
+
+for (const field of emailFields) {
+  if (!field.value) field.value = savedEmail;
+}
+
 for (const form of document.querySelectorAll(".resource-form")) {
   const button = form.querySelector("button");
   const status = form.parentElement.querySelector("[role=status]");
@@ -8,11 +22,13 @@ for (const form of document.querySelectorAll(".resource-form")) {
     button.disabled = true;
     status.textContent = "Unlocking…";
 
+    const formData = new FormData(form);
+
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: new FormData(form),
+        body: formData,
       });
       const data = await response.json();
       if (!response.ok) {
@@ -24,6 +40,17 @@ for (const form of document.querySelectorAll(".resource-form")) {
       if (urls.length !== links.length || urls.some((url) => typeof url !== "string")) {
         throw new Error("Incomplete resource links");
       }
+      const email = formData.get("email").trim().toLowerCase();
+      for (const field of emailFields) {
+        if (!field.value || field.value === savedEmail) field.value = email;
+      }
+      savedEmail = email;
+      try {
+        localStorage.setItem(savedEmailKey, savedEmail);
+      } catch {
+        // Other forms on this page still receive the saved email.
+      }
+
       links.forEach((link, index) => {
         link.href = urls[index];
         link.hidden = false;
