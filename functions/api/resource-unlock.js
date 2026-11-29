@@ -37,6 +37,16 @@ export async function onRequestPost({ request, env }) {
     return fail("The link couldn’t be unlocked right now. Please try again shortly.", 503);
   }
 
+  if (resource.links) {
+    if (wantsJson) return json({ urls: resource.links.map(({ url }) => url) });
+
+    const links = resource.links.map(({ label, url }) => `<li><a href="${url}">${label}</a></li>`).join("");
+    return new Response(
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code repositories</title><h1>Claude Code repositories</h1><ul>${links}</ul><p><a href="/resources#skills">Back to resources</a></p></html>`,
+      { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } },
+    );
+  }
+
   if (wantsJson) return json({ url: resource.url });
   return new Response(null, { status: 303, headers: { ...headers, Location: resource.url } });
 }

@@ -1,7 +1,7 @@
 for (const form of document.querySelectorAll(".resource-form")) {
   const button = form.querySelector("button");
   const status = form.parentElement.querySelector("[role=status]");
-  const link = form.parentElement.querySelector(".resource-link");
+  const links = form.parentElement.querySelectorAll(".resource-link");
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -20,9 +20,15 @@ for (const form of document.querySelectorAll(".resource-form")) {
         return;
       }
 
-      link.href = data.url;
-      link.hidden = false;
-      link.focus();
+      const urls = data.urls ?? [data.url];
+      if (urls.length !== links.length || urls.some((url) => typeof url !== "string")) {
+        throw new Error("Incomplete resource links");
+      }
+      links.forEach((link, index) => {
+        link.href = urls[index];
+        link.hidden = false;
+      });
+      links[0].focus();
       form.hidden = true;
       status.textContent = "Resource unlocked.";
     } catch {

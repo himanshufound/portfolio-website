@@ -1,6 +1,17 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "skills",
+    title: "Three tools for Claude Code",
+    description: "Get Caveman, Ponytail, and Codegraph from the reel.",
+    type: "3 GitHub repositories",
+    links: [
+      { label: "Caveman", url: "https://github.com/JuliusBrussee/caveman" },
+      { label: "Ponytail", url: "https://github.com/DietrichGebert/ponytail" },
+      { label: "Codegraph", url: "https://github.com/colbymchenry/codegraph" },
+    ],
+  },
+  {
     slug: "one-piece",
     title: "One Piece animation made with Claude",
     description: "Browse ChetasLua’s DON Film source code from the reel.",
