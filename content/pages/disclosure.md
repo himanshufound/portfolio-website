@@ -6,7 +6,7 @@ tag: disclosure · privacy
 noindex: true
 ---
 
-_Last updated: 22 October 2026_
+_Last updated: 29 November 2026_
 
 ## Affiliate links
 
@@ -17,6 +17,7 @@ I only link to tools I have used or would use on my own projects. A commission n
 ## What this site collects
 
 - **Analytics.** I use privacy-friendly, cookieless analytics to count page views and see which pages are popular. They don't build a profile of you and don't track you across other sites.
+- **Video resources.** When you unlock a resource, I save your email address, the requested resource, and the time of the request in Cloudflare D1. This records resource requests separately from newsletter subscriptions.
 - **Newsletter.** If you subscribe, your email address is stored with my newsletter provider, Kit ([kit.com](https://kit.com)), and used only to send the newsletter. Every email has a link to unsubscribe.
 - **Email.** If you email me, I keep the conversation in order to reply. I don't sell or share it.
 

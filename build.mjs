@@ -6,6 +6,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { marked } from "marked";
+import { resources } from "./content/resources.mjs";
 
 const SITE = "https://himanshufr.me";
 const AUTHOR = "Himanshu Rawat";
@@ -15,7 +16,7 @@ const OUT = "dist";
 // dropped in the folder (invoices, notes, CSVs) never reach dist/. Add new public files here.
 const PUBLIC = [
   "index.html", "zh.html", "styles.css", "script.js", "demos.js", "motion.js", "prose.css",
-  "work-with-me.css", "work-with-me.js",
+  "work-with-me.css", "work-with-me.js", "resources.css", "resources.js",
   "favicon.svg", "apple-touch-icon.png", "resume.pdf", "robots.txt", "llms.txt", "_redirects", "_headers",
   "fonts", "images",
 ];
@@ -104,6 +105,7 @@ const v = {
 const NAV = [
   ["/#work", "work"],
   ["/blog", "blog"],
+  ["/resources", "resources"],
   ["/work-with-me", "work with me"],
 ];
 
@@ -158,6 +160,7 @@ ${NAV.map(([href, label]) => `        <a href="${href}"${href === urlPath ? ' ar
 ${body}
       <footer class="site-foot">
         <a href="/blog">blog</a>
+        <a href="/resources">resources</a>
         <a href="/work-with-me">work with me</a>
         <a href="/products">products</a>
         <a href="/disclosure">disclosure &amp; privacy</a>
@@ -309,6 +312,40 @@ ${html}
   );
 }
 
+write(
+  "resources.html",
+  layout({
+    title: `Resources — ${AUTHOR}`,
+    description: "Code, tools, and downloads featured in Himanshu Rawat’s videos.",
+    urlPath: "/resources",
+    assets: "resources",
+    body: `      <header class="resources-intro">
+        <h1 class="page__title">Video resources</h1>
+        <p>Get the code, tools, and downloads featured in my videos.</p>
+      </header>
+      <div class="resources-list">
+${resources.map((resource) => `        <article class="resource-card" id="${esc(resource.slug)}">
+          <p class="section-tag">${esc(resource.type)}</p>
+          <h2>${esc(resource.title)}</h2>
+          <p>${esc(resource.description)}</p>
+          <form class="resource-form" action="/api/resource-unlock" method="post">
+            <input type="hidden" name="resource" value="${esc(resource.slug)}" />
+            <label for="email-${esc(resource.slug)}">Email address</label>
+            <div class="resource-form__fields">
+              <input id="email-${esc(resource.slug)}" class="newsletter__input" type="email" name="email"
+                autocomplete="email" maxlength="254" placeholder="you@example.com" required
+                aria-describedby="note-${esc(resource.slug)}" />
+              <button class="btn btn--primary" type="submit">Unlock link</button>
+            </div>
+            <p class="resource-form__note" id="note-${esc(resource.slug)}">I record your email with this request. <a href="/disclosure">Privacy details</a></p>
+          </form>
+          <a class="btn btn--primary resource-link" hidden>${esc(resource.linkLabel)} &rarr;</a>
+          <p role="status"></p>
+        </article>`).join("\n")}
+      </div>`,
+  }),
+);
+
 // A 404.html makes Cloudflare Pages (and Vercel) return a real 404 for unknown paths,
 // instead of serving the home page with a 200.
 write(
@@ -361,6 +398,7 @@ const urls = [
   ["/", gitDate("index.html"), HERO_IMAGES],
   ["/zh", gitDate("zh.html"), HERO_IMAGES],
   ["/blog", latest(...posts.map((p) => p.modified))],
+  ["/resources", gitDate("content/resources.mjs")],
   ...pages.filter((p) => !p.meta.noindex).map((p) => [`/${p.slug}`, gitDate(`content/pages/${p.f}`)]),
   ...posts.map((p) => [`/blog/${p.slug}`, p.modified]),
 ];

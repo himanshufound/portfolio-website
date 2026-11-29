@@ -1,0 +1,73 @@
+.resources-intro > p {
+  margin-top: 16px;
+  color: var(--ink-soft);
+}
+
+.resources-list {
+  display: grid;
+  gap: 20px;
+}
+
+.resource-card {
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  padding: clamp(20px, 5vw, 36px);
+  scroll-margin-top: 120px;
+}
+
+.resource-card:target {
+  border-color: var(--red-deep);
+}
+
+.resource-card h2 {
+  margin: 10px 0 8px;
+  font: 400 clamp(1.45rem, 5vw, 2rem)/1.2 "Fraunces", serif;
+}
+
+.resource-card p {
+  color: var(--ink-soft);
+}
+
+.resource-form {
+  margin-top: 24px;
+}
+
+.resource-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.resource-form__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resource-form input[type=email] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.resource-form__note,
+.resource-card [role=status] {
+  font-size: .875rem;
+  margin-top: 10px;
+}
+
+.resource-card [role=status]:empty {
+  margin: 0;
+}
+
+.resource-link {
+  margin-top: 24px;
+}
+
+.resource-link[hidden] {
+  display: none;
+}
+
+.resource-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}

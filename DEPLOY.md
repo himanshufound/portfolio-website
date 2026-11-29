@@ -95,3 +95,14 @@ Do these in order. Nothing breaks if you stop half-way.
 
 - Cloudflare's `_headers` matches paths only, so the year-long cache on `styles.css?v=…`, `script.js?v=…`, `demos.js?v=…` and `fonts/fonts.css?v=…` from `vercel.json` can't be ported. Those files fall back to Cloudflare's default cache, which revalidates each time and stays correct. Fonts and images keep their year-long immutable cache.
 - `vercel.json` stays in place as a bridge until step 8. Delete it after the cutover.
+
+## Video resources
+
+Add an entry to `content/resources.mjs` and deploy through GitHub. Share
+`https://himanshufr.me/resources#<slug>` to jump directly to its email form.
+The destination is returned after the email and resource are saved.
+
+The Pages production environment uses a D1 binding named `RESOURCE_EMAILS`
+for the `himanshufr-resource-emails` database. Initialize a new database with
+`resource-emails.sql` before binding it. Resource requests can be viewed in the
+database's Cloudflare dashboard. Filter by the `resource` column for a specific video.
