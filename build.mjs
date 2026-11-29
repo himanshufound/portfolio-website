@@ -337,7 +337,7 @@ ${resources.map((resource) => `        <article class="resource-card" id="${esc(
                 aria-describedby="note-${esc(resource.slug)}" />
               <button class="btn btn--primary" type="submit">Unlock link</button>
             </div>
-            <p class="resource-form__note" id="note-${esc(resource.slug)}">I record your email with this request. <a href="/disclosure">Privacy details</a></p>
+            <p class="resource-form__note" id="note-${esc(resource.slug)}">By unlocking this resource, you agree to receive future emails from me. You can unsubscribe at any time. <a href="/disclosure">Privacy details</a></p>
           </form>
           <a class="btn btn--primary resource-link" hidden>${esc(resource.linkLabel)} &rarr;</a>
           <p role="status"></p>
