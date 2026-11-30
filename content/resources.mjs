@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "wifi",
+    title: "Claude Code Wi-Fi prompts",
+    description: "Troubleshoot slow speeds, map dead zones, and figure out why calls lag.",
+    type: "3 copy-and-paste prompts",
+    linkLabel: "Open the Wi-Fi prompts",
+    url: "/wifi-prompts",
+  },
+  {
     slug: "skills",
     title: "Three tools for Claude Code",
     description: "Get Caveman, Ponytail, and Codegraph from the reel.",
