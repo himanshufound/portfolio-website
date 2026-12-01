@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "google-ai-pro",
+    title: "Google AI Pro",
+    description: "Find Google's AI Professional Certificate on Coursera.",
+    type: "Coursera Professional Certificate",
+    linkLabel: "Open on Coursera",
+    url: "https://www.coursera.org/professional-certificates/google-ai",
+  },
+  {
     slug: "wifi",
     title: "Claude Code Wi-Fi prompts",
     description: "Troubleshoot slow speeds, map dead zones, and figure out why calls lag.",
