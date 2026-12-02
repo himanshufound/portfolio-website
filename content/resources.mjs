@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "phonebox",
+    title: "PhoneBox",
+    description: "Turn an old Android phone into a desktop control panel for system stats, AI coding, media and more.",
+    type: "GitHub repository",
+    linkLabel: "Open PhoneBox on GitHub",
+    url: "https://github.com/ersinkoc/phonebox",
+  },
+  {
     slug: "google-ai-pro",
     title: "Google AI Pro",
     description: "Find Google's AI Professional Certificate on Coursera.",
