@@ -1,6 +1,16 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "gta-kitty",
+    title: "GTA 6 Clips Kitty Plugin",
+    description: "Find highlights in GTA streams and turn them into vertical clips with Clips Kitty.",
+    type: "2 GitHub repositories",
+    links: [
+      { label: "GTA 6 plugin", url: "https://github.com/ColinGPT9/Grand-Theft-Auto-6-Clips-Kitty-Plugin" },
+      { label: "Clips Kitty", url: "https://github.com/ColinGPT9/clips-studio" },
+    ],
+  },
+  {
     slug: "phonebox",
     title: "PhoneBox",
     description: "Turn an old Android phone into a desktop control panel for system stats, AI coding, media and more.",
