@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "project-nomad",
+    title: "Project NOMAD",
+    description: "Set up an offline library on a Linux PC with Wikipedia, ebooks, courses, maps, and optional local AI.",
+    type: "GitHub repository",
+    linkLabel: "Open Project NOMAD on GitHub",
+    url: "https://github.com/Crosstalk-Solutions/project-nomad",
+  },
+  {
     slug: "gta-kitty",
     title: "GTA 6 Clips Kitty Plugin",
     description: "Find highlights in GTA streams and turn them into vertical clips with Clips Kitty.",
