@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "beomap-lab",
+    title: "Beomap Lab",
+    description: "Get the zelva-animated Claude Code skill from the reel. It helps storyboard animated shorts using camera techniques studied from Zelva Studio.",
+    type: "GitHub repository",
+    linkLabel: "Open Beomap Lab on GitHub",
+    url: "https://github.com/hieudvu/beomap-lab",
+  },
+  {
     slug: "project-nomad",
     title: "Project NOMAD",
     description: "Set up an offline library on a Linux PC with Wikipedia, ebooks, courses, maps, and optional local AI.",
