@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "agent-reach",
+    title: "Agent Reach",
+    description: "Give your AI agent access to web search, GitHub, YouTube and more. Some channels require login or additional setup.",
+    type: "GitHub repository",
+    linkLabel: "Open Agent Reach on GitHub",
+    url: "https://github.com/Panniantong/Agent-Reach",
+  },
+  {
     slug: "arena",
     title: "Claude Agent Arena",
     description: "Run a tournament of Claude Code subagents that critique, revise and rank competing solutions.",
