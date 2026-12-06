@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "arena",
+    title: "Claude Agent Arena",
+    description: "Run a tournament of Claude Code subagents that critique, revise and rank competing solutions.",
+    type: "GitHub repository",
+    linkLabel: "Open Arena Skill on GitHub",
+    url: "https://github.com/Jakeschincariol/arena-skill",
+  },
+  {
     slug: "higgsfield",
     title: "Higgsfield AI",
     description: "Create cinematic trailers, product ads and creator-style videos. Affiliate link: I may earn a commission.",
