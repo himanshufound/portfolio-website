@@ -1,6 +1,14 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "higgsfield",
+    title: "Higgsfield AI",
+    description: "Create cinematic trailers, product ads and creator-style videos. Affiliate link: I may earn a commission.",
+    type: "AI video generation",
+    linkLabel: "Open Higgsfield AI (affiliate link)",
+    url: "https://higgsfield.ai?fpr=himanshu-5d23b8",
+  },
+  {
     slug: "beomap-lab",
     title: "Beomap Lab",
     description: "Get the zelva-animated Claude Code skill from the reel. It helps storyboard animated shorts using camera techniques studied from Zelva Studio.",
