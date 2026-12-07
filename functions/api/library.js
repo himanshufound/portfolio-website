@@ -39,7 +39,7 @@ export async function onRequestPost({request,env}){
  const slug=resources.some(r=>r.slug===d.resource)?d.resource:"library";
  await db.batch([
  db.prepare("INSERT INTO library_sessions(token,email,expires) VALUES(?,?,?)").bind(await hash(token),email,Date.now()+90*86400000),
- db.prepare("INSERT INTO library_subscribers(email,consent) VALUES(?,?) ON CONFLICT(email) DO UPDATE SET consent=excluded.consent").bind(email,d.consent===true?1:0),
+ db.prepare("INSERT INTO library_subscribers(email,consent) VALUES(?,?) ON CONFLICT(email) DO NOTHING").bind(email,d.consent===true?1:0),
  db.prepare("INSERT INTO resource_unlocks(resource,email) VALUES(?,?) ON CONFLICT(resource,email) DO NOTHING").bind(slug,email),
  db.prepare("INSERT INTO library_events(kind,resource,visitor,source) VALUES('unlock',?,?,?)").bind(slug,visitor(d.visitor),safeSource(d.source))
  ]);
