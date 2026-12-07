@@ -1,6 +1,16 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "taste",
+    title: "Taste Skill",
+    description: "Free open-source MIT skill for Claude Code, Codex, and Cursor that routes six business types and runs headless Chrome layout checks before shipping.",
+    type: "GitHub repository + docs",
+    links: [
+      { label: "Open Taste Skill on GitHub", url: "https://github.com/Leonxlnx/taste-skill" },
+      { label: "Official docs & prompt guide", url: "https://tasteskill.dev/guide" },
+    ],
+  },
+  {
     slug: "agent-reach",
     title: "Agent Reach",
     description: "Give your AI agent access to web search, GitHub, YouTube and more. Some channels require login or additional setup.",
