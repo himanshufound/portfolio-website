@@ -99,7 +99,7 @@ Do these in order. Nothing breaks if you stop half-way.
 ## Video resources
 
 Add an entry to `content/resources.mjs` and deploy through GitHub. Share
-`https://himanshufr.me/resources#<slug>` to jump directly to its email form.
+`https://himanshufr.me/resources#<slug>` to jump directly to its resource card.
 The destination is returned after the email and resource are saved.
 
 The Pages production environment uses a D1 binding named `RESOURCE_EMAILS`

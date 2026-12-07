@@ -10,7 +10,7 @@ export async function onRequestGet({request,env}){
  const db=env.RESOURCE_EMAILS;const limit="-"+period+" days";
  try {
  const [summary,rows,daily,sources,subs,history]=await Promise.all([
- db.prepare("SELECT COUNT(DISTINCT CASE WHEN kind='visit' THEN visitor END) visitors, COUNT(DISTINCT CASE WHEN kind='unlock' THEN visitor END) unlock_visitors, SUM(kind='click') clicks, SUM(kind='video') videos FROM library_events WHERE created_at>=datetime('now',?)").bind(limit).first(),
+ db.prepare("SELECT COUNT(DISTINCT CASE WHEN kind='visit' THEN visitor END) visitors, COUNT(DISTINCT CASE WHEN kind='unlock' AND visitor IN (SELECT visitor FROM library_events WHERE kind='visit' AND created_at>=datetime('now',?)) THEN visitor END) unlock_visitors, SUM(kind='click') clicks, SUM(kind='video') videos FROM library_events WHERE created_at>=datetime('now',?)").bind(limit,limit).first(),
  db.prepare("SELECT resource,SUM(kind='unlock') unlocks,SUM(kind='click') clicks,SUM(kind='video') videos FROM library_events WHERE created_at>=datetime('now',?) GROUP BY resource").bind(limit).all(),
  db.prepare("SELECT date(created_at) day, SUM(kind='visit') visits,SUM(kind='click') clicks FROM library_events WHERE created_at>=datetime('now',?) GROUP BY day ORDER BY day").bind(limit).all(),
  db.prepare("SELECT source,COUNT(DISTINCT visitor) visitors FROM library_events WHERE kind='visit' AND created_at>=datetime('now',?) GROUP BY source ORDER BY visitors DESC").bind(limit).all(),
