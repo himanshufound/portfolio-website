@@ -106,3 +106,12 @@ The Pages production environment uses a D1 binding named `RESOURCE_EMAILS`
 for the `himanshufr-resource-emails` database. Initialize a new database with
 `resource-emails.sql` before binding it. Resource requests can be viewed in the
 database's Cloudflare dashboard. Filter by the `resource` column for a specific video.
+
+### Resource library rollout
+- The library retains all /resources#slug links; Zorcha should use these with ?utm_source=instagram&utm_medium=dm BEFORE the hash.
+- New tables are created idempotently by /api/library using the existing RESOURCE_EMAILS D1 binding.
+- Configure RESOURCE_ANALYTICS_KEY as a strong encrypted secret in the Pages production environment before accessing /resource-analytics. Never commit the key. The route itself is public HTML; analytics data is protected by the API secret.
+- Email access is remembered for 90 days via a hashed server-side session. Marketing consent is optional and separate.
+- No weekly digest is sent yet. Later: choose an email provider, implement opt-in export/unsubscribe sync and approve campaign.
+- Catalog metadata: content/resource-meta.mjs. Extract real covers via scripts/resource-thumbnail.sh SLUG FINAL_MP4 [SECONDS]. Update verified reel URLs after publishing; review covers in batches of 10.
+- Run `node scripts/check-resources.mjs` monthly to review HTTP health and GitHub repository stats. Rate limits / blocked requests are unknown rather than deleted repositories. Review pricing and offers manually. Add verified date to metadata as checked:"YYYY-MM-DD".

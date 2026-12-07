@@ -1,0 +1,26 @@
+// Dates are original catalog commit dates, not assumed video publication dates.
+export const resourceMeta = {
+ taste: {date:"2026-12-08",categories:["Vibe Coding","Claude Code"],price:"Open source",keywords:"frontend design UI UX skills"},
+ "agent-reach": {date:"2026-12-07", categories:["AI Agents","Automation"], price:"Open source", keywords:"internet web search github youtube"},
+ arena: {date:"2026-12-07", categories:["Claude Code","AI Agents"], price:"Open source", keywords:"tournament subagents competition"},
+ higgsfield: {date:"2026-12-06", categories:["Video & Animation"], price:"Freemium / paid", affiliate:true, keywords:"cinematic ads video generator"},
+ "beomap-lab": {date:"2026-12-06", categories:["Claude Code","Video & Animation"], price:"Open source", keywords:"zelva animated storyboard"},
+ "project-nomad": {date:"2026-12-05", categories:["AI Agents","Productivity"], price:"Open source", keywords:"offline survival local AI"},
+ "gta-kitty": {date:"2026-12-03", categories:["Automation","Video & Animation"], price:"Open source", keywords:"gaming twitch highlights"},
+ phonebox: {date:"2026-12-02", categories:["Vibe Coding","Productivity"], price:"Open source", keywords:"android desktop control"},
+ "google-ai-pro": {date:"2026-12-01", categories:["Productivity"], price:"Check provider", keywords:"google gemini coursera course"},
+ wifi: {date:"2026-11-30", categories:["Claude Code","Prompts"], price:"Free", keywords:"router wifi troubleshooting"},
+ skills: {date:"2026-11-30", categories:["Claude Code","Vibe Coding"], price:"Open source", keywords:"caveman ponytail codegraph tokens"},
+ "one-piece": {date:"2026-11-29", categories:["Claude Code","Video & Animation"], price:"Open source", keywords:"don film animation", videos:{Instagram:"https://www.instagram.com/reel/DgUzkaXPDlE/"}}
+};
+
+// Verified published destinations from Buffer's externalLink records (2026-12-08).
+Object.assign(resourceMeta.higgsfield,{videos:{Instagram:"https://www.instagram.com/reel/DgmjwYGysv5/",YouTube:"https://www.youtube.com/shorts/yq1n8V3tVQY"}});
+Object.assign(resourceMeta["beomap-lab"],{videos:{Instagram:"https://www.instagram.com/reel/Dgj4ZudydNu/"}});
+Object.assign(resourceMeta["project-nomad"],{videos:{YouTube:"https://www.youtube.com/shorts/9PdfzEM2Oic"}});
+Object.assign(resourceMeta["gta-kitty"],{videos:{Instagram:"https://www.instagram.com/reel/DgfxaBYPDtK/"}});
+Object.assign(resourceMeta.phonebox,{videos:{Instagram:"https://www.instagram.com/reel/DgeZEQLyhx2/",YouTube:"https://www.youtube.com/shorts/LiZdrTg-y7Y"}});
+Object.assign(resourceMeta["google-ai-pro"],{videos:{Instagram:"https://www.instagram.com/reel/DgaxC8ivfqC/"}});
+Object.assign(resourceMeta.wifi,{videos:{Instagram:"https://www.instagram.com/reel/DgX1Cc3y3i4/",YouTube:"https://www.youtube.com/shorts/HWz4GA7hQUs"}});
+Object.assign(resourceMeta.skills,{videos:{Instagram:"https://www.instagram.com/reel/DgVT3jThgqv/",YouTube:"https://www.youtube.com/shorts/9XJY6yihG0s"}});
+resourceMeta["one-piece"].videos.YouTube="https://www.youtube.com/shorts/gZAig33DBs0";

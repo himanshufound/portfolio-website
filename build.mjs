@@ -6,6 +6,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { marked } from "marked";
+import { resourceMeta } from "./content/resource-meta.mjs";
 import { resources } from "./content/resources.mjs";
 
 const SITE = "https://himanshufr.me";
@@ -16,7 +17,7 @@ const OUT = "dist";
 // dropped in the folder (invoices, notes, CSVs) never reach dist/. Add new public files here.
 const PUBLIC = [
   "index.html", "zh.html", "styles.css", "script.js", "demos.js", "motion.js", "prose.css",
-  "work-with-me.css", "work-with-me.js", "resources.css", "resources.js",
+  "work-with-me.css", "work-with-me.js", "resources.css", "resources.js", "resource-analytics.js", "resource-analytics.css",
   "favicon.svg", "apple-touch-icon.png", "resume.pdf", "robots.txt", "llms.txt", "_redirects", "_headers",
   "fonts", "images",
 ];
@@ -312,42 +313,36 @@ ${html}
   );
 }
 
-write(
-  "resources.html",
-  layout({
-    title: `Resources — ${AUTHOR}`,
-    description: "Code, tools, and downloads featured in Himanshu Rawat’s videos.",
-    urlPath: "/resources",
-    assets: "resources",
-    body: `      <header class="resources-intro">
-        <h1 class="page__title">Video resources</h1>
-        <p>Get the code, tools, and downloads featured in my videos.</p>
-      </header>
-      <div class="resources-list">
-${resources.map((resource) => `        <article class="resource-card" id="${esc(resource.slug)}">
-          <p class="section-tag">${esc(resource.type)}</p>
-          <h2>${esc(resource.title)}</h2>
-          <p>${esc(resource.description)}</p>
-          <form class="resource-form" action="/api/resource-unlock" method="post">
-            <input type="hidden" name="resource" value="${esc(resource.slug)}" />
-            <label for="email-${esc(resource.slug)}">Email address</label>
-            <div class="resource-form__fields">
-              <input id="email-${esc(resource.slug)}" class="newsletter__input" type="email" name="email"
-                autocomplete="email" maxlength="254" placeholder="you@example.com" required
-                aria-describedby="note-${esc(resource.slug)}" />
-              <button class="btn btn--primary" type="submit">${resource.links ? "Unlock links" : "Unlock link"}</button>
-            </div>
-            <p class="resource-form__note" id="note-${esc(resource.slug)}">By unlocking this resource, you agree to receive future emails from me. You can unsubscribe at any time. <a href="/disclosure">Privacy details</a></p>
-          </form>
-${resource.links
-  ? resource.links.map(({ label }) => `          <a class="btn btn--primary resource-link" hidden>${esc(label)} &rarr;</a>`).join("\n")
-  : `          <a class="btn btn--primary resource-link" hidden>${esc(resource.linkLabel)} &rarr;</a>`}
-          <p role="status"></p>
-        </article>`).join("\n")}
-      </div>`,
-  }),
-);
-
+const resourceCards = resources.map((r, i) => {
+  const m = resourceMeta[r.slug] || {};
+  const cover = fs.existsSync(`images/resources/${r.slug}.jpg`) ? `/images/resources/${r.slug}.jpg?v=${hash(`images/resources/${r.slug}.jpg`)}` : "";
+  const videos = Object.entries(m.videos || {});
+  const image = cover ? `<img src="${cover}" alt="Frame from ${esc(r.title)}" width="360" height="640" loading="lazy" decoding="async">` : `<div class="cover-fallback"><span>${esc(r.type)}</span><strong>${esc(r.title)}</strong></div>`;
+  const links = r.links || [{label:r.linkLabel}];
+  return `<article class="resource-card" id="${esc(r.slug)}" data-date="${esc(m.date || "")}" data-categories="${esc((m.categories || ["Other"]).join("|"))}" data-price="${esc(m.price || "Check provider")}" data-search="${esc([r.title,r.description,r.type,m.keywords,...(m.categories||[]),...links.map(l=>l.label)].join(" "))}" data-order="${i}">
+  <div class="resource-cover">${videos.length ? `<a class="watch-cover" href="${esc(videos[0][1])}" target="_blank" rel="noopener noreferrer">${image}<span class="watch-label">Watch reel ↗</span></a>` : image}<button class="save-resource" type="button" aria-pressed="false" aria-label="Save ${esc(r.title)}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
+  <div class="resource-body"><div class="resource-meta"><span>${esc((m.categories||["Other"])[0])}</span><span>${esc(m.price||"Check provider")}</span></div>
+  <h2>${esc(r.title)}</h2><p class="resource-description">${esc(r.description)}</p>
+  <p class="resource-detail">${esc(r.type)}${m.date ? ` · ${fmtDate(new Date(m.date))}` : ""}${m.checked ? ` · Checked ${esc(m.checked)}` : ""}</p>
+  ${videos.map(([name,url])=>`<a class="video-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join("")}
+  <div class="resource-actions"><button class="unlock-resource" type="button">Get resource <span>↗</span></button><button class="share-resource" type="button" aria-label="Copy link to ${esc(r.title)}" title="Copy resource link">Copy link</button></div>
+  <div class="resource-links" hidden>${links.map(({label})=>`<a class="resource-link" target="_blank" rel="noopener noreferrer${m.affiliate?" sponsored nofollow":""}">${esc(label)} ↗</a>`).join("")}</div>
+  <p class="resource-status" role="status"></p></div></article>`;
+}).join("\n");
+const categories = [...new Set(Object.values(resourceMeta).flatMap(m=>m.categories))].sort();
+const prices = [...new Set(Object.values(resourceMeta).map(m=>m.price))].sort();
+write("resources.html", layout({
+ title: `Resource library — ${AUTHOR}`, description:"AI tools, prompts and code from Himanshu's videos.", urlPath:"/resources", assets:"resources", mainClass:"page resource-library",
+ body:`<header class="library-intro"><div><h1>Good tools.<br><em>Better workflows.</em></h1><p>The code, prompts and tools from my videos. Find something useful, save it, and build with it.</p></div><div class="library-index"><strong>${resources.length}</strong><span>resources, and counting.</span></div></header>
+ <section class="access-panel" aria-labelledby="access-heading"><div><h2 id="access-heading">One email. The whole library.</h2><p id="access-copy">Unlock all resources with one email. No account or password.</p></div><form id="library-unlock"><label for="library-email">Email address</label><div class="email-row"><input id="library-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button class="primary-action" type="submit">Unlock all ↗</button></div><label class="consent"><input type="checkbox" name="consent"> Send me future resource updates (optional).</label><p class="fine-print"><a href="/disclosure">Privacy details</a> · Unsubscribe anytime.</p></form><button type="button" id="forget-email" hidden>Change email / lock library</button><p id="access-status" role="status"></p></section>
+ <section class="trending-section" aria-labelledby="trending-heading"><div class="section-heading"><h2 id="trending-heading">Trending this week</h2><span>Based on real resource clicks</span></div><div id="trending-list" class="trending-list"><p>Popularity data will appear as people discover the library.</p></div></section>
+ <section class="catalog" aria-labelledby="catalog-heading"><div class="section-heading"><h2 id="catalog-heading">Explore the library</h2><button type="button" id="saved-filter" aria-pressed="false">Saved <span id="saved-count">0</span></button></div>
+ <div class="collections"><span>Explore collections</span><button type="button" data-collection="Claude Code">Claude Code essentials</button><button type="button" data-collection="AI Agents">Agent starter kit</button><button type="button" data-collection="Video &amp; Animation">Video creator tools</button></div><div class="catalog-controls"><label class="search-control"><span>Search resources</span><input id="resource-search" type="search" placeholder="Try Claude, agents, Wi-Fi…"></label><label>Sort by<select id="resource-sort"><option value="latest">Latest</option><option value="oldest">Oldest</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="popular">Most popular</option></select></label><label>Pricing<select id="resource-price"><option value="">All pricing</option>${prices.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label></div>
+ <div class="category-list" aria-label="Categories"><button type="button" data-category="" aria-pressed="true">All</button>${categories.map(c=>`<button type="button" data-category="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("")}</div>
+ <div class="result-line"><p id="result-count" aria-live="polite"></p><button id="clear-filters" type="button">Clear filters</button></div>
+ <div class="resources-list">${resourceCards}</div><p id="empty-results" hidden>No resources match. Try another search or clear filters.</p><noscript><p>Enable JavaScript to search and unlock resources.</p></noscript></section>`
+}));
+write("resource-analytics.html",layout({title:"Resource analytics",description:"Private resource performance dashboard",urlPath:"/resource-analytics",assets:"resource-analytics",mainClass:"page resource-library",noindex:true,body:`<header class="library-intro"><div><h1>Resource analytics.</h1><p>See which videos and resources lead to meaningful actions.</p></div></header><form id="analytics-login" class="access-panel"><label for="analytics-key">Private analytics access key</label><input id="analytics-key" type="password" required autocomplete="current-password"><button class="primary-action">View analytics</button><p id="analytics-status" role="status"></p></form><section id="analytics-data" hidden><div class="section-heading"><h2>Performance</h2><label>Period <select id="analytics-period"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label></div><div id="analytics-metrics" class="metrics"></div><h2>Daily activity</h2><div id="analytics-chart"></div><h2>Resource performance</h2><div class="analytics-table"><table><thead><tr><th>Resource</th><th>Unlocks</th><th>Clicks</th><th>Video clicks</th></tr></thead><tbody id="analytics-rows"></tbody></table></div><h2>Traffic sources</h2><div id="analytics-sources"></div></section>`}));
 // A 404.html makes Cloudflare Pages (and Vercel) return a real 404 for unknown paths,
 // instead of serving the home page with a 200.
 write(

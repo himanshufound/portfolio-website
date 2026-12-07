@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {onRequestPost,onRequestGet} from "../functions/api/library.js";
+import {onRequestGet as trending} from "../functions/api/library-trending.js";
+import {onRequestGet as analytics} from "../functions/api/library-analytics.js";
+const db=new DatabaseSync(":memory:");
+db.exec("CREATE TABLE resource_unlocks(resource TEXT,email TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(resource,email))");
+const D1={prepare(sql){let args=[];const x={bind(...p){args=p;return x},async run(){db.prepare(sql).run(...args)},async first(){return db.prepare(sql).get(...args)},async all(){return {results:db.prepare(sql).all(...args)}}};return x},async batch(qs){for(const q of qs)await q.run()}};
+const env={RESOURCE_EMAILS:D1,RESOURCE_ANALYTICS_KEY:"test-secret"};
+const origin="https://himanshufr.me";
+const post=(data,cookie="",o=origin)=>onRequestPost({env,request:new Request(origin+"/api/library",{method:"POST",headers:{Origin:o,Cookie:cookie},body:JSON.stringify(data)})});
+const get=(cookie="")=>onRequestGet({env,request:new Request(origin+"/api/library",{headers:{Cookie:cookie}})});
+test("unlock, remember session, click, analytics auth, logout",async()=>{
+ assert.equal((await post({action:"unlock",email:"test@example.com"},"","https://evil.test")).status,403);
+ assert.equal((await post({action:"unlock",email:"bad"})).status,400);
+ await post({action:"event",kind:"visit",visitor:"visitor-123",source:"instagram"});
+ const r=await post({action:"unlock",email:"test@example.com",consent:true,resource:"taste",visitor:"visitor-123",source:"instagram"});
+ assert.equal(r.status,200);const c=r.headers.get("Set-Cookie").split(";")[0];assert.ok(c);
+ const body=await r.json();assert.equal(Object.keys(body.resources).length,12);
+ assert.equal((await (await get(c)).json()).unlocked,true);
+ assert.equal((await post({action:"event",kind:"click",resource:"taste",visitor:"visitor-123"},c)).status,200);
+ assert.equal((await post({action:"event",kind:"click",resource:"taste"})).status,401);
+ assert.equal((await (await trending({env})).json()).results[0].resource,"taste");
+ assert.equal((await analytics({env,request:new Request(origin+"/api/library-analytics")})).status,401);
+ const a=await analytics({env,request:new Request(origin+"/api/library-analytics",{headers:{Authorization:"Bearer test-secret"}})});assert.equal(a.status,200);assert.equal((await a.json()).summary.clicks,1);
+ await post({action:"logout"},c);assert.equal((await (await get(c)).json()).unlocked,false);
+});

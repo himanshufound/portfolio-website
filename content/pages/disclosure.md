@@ -17,7 +17,7 @@ I only link to tools I have used or would use on my own projects. A commission n
 ## What this site collects
 
 - **Analytics.** I use privacy-friendly, cookieless analytics to count page views and see which pages are popular. They don't build a profile of you and don't track you across other sites.
-- **Video resources.** When you unlock a resource, I save your email address, the requested resource, and the time of the request in Cloudflare D1. The Resources page also remembers your email in this browser so it can fill it in on your next visit. If you agree to receive future emails when unlocking a resource, I may use your address to send those emails. You can unsubscribe at any time using the link in those emails. Resource requests are stored separately from newsletter subscriptions.
+- **Video resources.** We store your email and resource access records in Cloudflare D1. A 90-day first-party session cookie remembers access. Optional marketing consent is recorded separately; you can unsubscribe at any time. Your browser stores bookmarks and a random visitor identifier for first-party resource usage measurement (visits, clicks, saves, video clicks and traffic source). The private analytics view shows aggregate counts, not email addresses.
 - **Newsletter.** If you subscribe, your email address is stored with my newsletter provider, Kit ([kit.com](https://kit.com)), and used only to send the newsletter. Every email has a link to unsubscribe.
 - **Email.** If you email me, I keep the conversation in order to reply. I don't sell or share it.
 
