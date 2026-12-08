@@ -24,3 +24,5 @@ Object.assign(resourceMeta["google-ai-pro"],{videos:{Instagram:"https://www.inst
 Object.assign(resourceMeta.wifi,{videos:{Instagram:"https://www.instagram.com/reel/DgX1Cc3y3i4/",YouTube:"https://www.youtube.com/shorts/HWz4GA7hQUs"}});
 Object.assign(resourceMeta.skills,{videos:{Instagram:"https://www.instagram.com/reel/DgVT3jThgqv/",YouTube:"https://www.youtube.com/shorts/9XJY6yihG0s"}});
 resourceMeta["one-piece"].videos.YouTube="https://www.youtube.com/shorts/gZAig33DBs0";
+Object.assign(resourceMeta.arena,{videos:{...resourceMeta.arena.videos,Instagram:"https://www.instagram.com/reel/Dgpnz-mSj0M/"}});
+Object.assign(resourceMeta["beomap-lab"],{videos:{...resourceMeta["beomap-lab"].videos,YouTube:"https://www.youtube.com/shorts/Mqq3gw6U1Yc"}});
