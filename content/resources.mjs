@@ -1,6 +1,17 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "company",
+    title: "Paperclip AI",
+    description: "Open-source MIT control plane that organizes Claude Code, Codex, Cursor, and Gemini CLI into one company org chart with task locks, 80%/100% budget hard stops, and 16 ready-made company templates. Uses your own API keys or AI plans.",
+    type: "2 GitHub repositories + docs",
+    links: [
+      { label: "Paperclip GitHub repo (MIT)", url: "https://github.com/paperclipai/paperclip" },
+      { label: "16 AI company org templates (companies.sh)", url: "https://github.com/paperclipai/companies" },
+      { label: "Official quickstart & docs", url: "https://docs.paperclip.ing/guides/welcome/what-is-paperclip/" },
+    ],
+  },
+  {
     slug: "taste",
     title: "Taste Skill",
     description: "Free open-source MIT skill for Claude Code, Codex, and Cursor that routes six business types and runs headless Chrome layout checks before shipping.",
