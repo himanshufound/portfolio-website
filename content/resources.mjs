@@ -1,6 +1,16 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "claude-wrapped",
+    title: "Claude Code Wrapped 2026",
+    description: "Generate your coding year in review from retained local session logs. Run npx ai-wrapped@latest in your terminal, choose the 2026 recap, and export a share card. Older logs may be missing; sharing is optional.",
+    type: "Open-source GitHub tool + demo",
+    links: [
+      { label: "AI Wrapped GitHub + installation guide", url: "https://github.com/gulivan/ai-wrapped" },
+      { label: "Try the official sample demo", url: "https://ai-wrapped.com/demo" },
+    ],
+  },
+  {
     slug: "company",
     title: "Paperclip AI",
     description: "Open-source MIT control plane that organizes Claude Code, Codex, Cursor, and Gemini CLI into one company org chart with task locks, 80%/100% budget hard stops, and 16 ready-made company templates. Uses your own API keys or AI plans.",
