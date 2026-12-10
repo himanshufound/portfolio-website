@@ -1,5 +1,6 @@
 // Dates are original catalog commit dates, not assumed video publication dates.
 export const resourceMeta = {
+ "claude-wrapped": {date:"2026-12-10",categories:["Claude Code","Vibe Coding"],price:"Open source",keywords:"2026 annual recap spotify wrapped tokens sessions local analytics"},
  company: {date:"2026-12-09",categories:["AI Agents","Claude Code"],price:"Open source",keywords:"paperclip org chart ceo codex budgets templates"},
  taste: {date:"2026-12-08",categories:["Vibe Coding","Claude Code"],price:"Open source",keywords:"frontend design UI UX skills"},
  "agent-reach": {date:"2026-12-07", categories:["AI Agents","Automation"], price:"Open source", keywords:"internet web search github youtube"},
