@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "npx --yes serve@latest -l 4173 .",
     "start": "npm run dev",
-    "build": "node build.mjs",
-    "preview": "npm run build && npx --yes wrangler@4 pages dev dist --port 8788"
+    "build": "node build.mjs && node scripts/check-seo.mjs",
+    "preview": "npm run build && npx --yes wrangler@4 pages dev dist --port 8788",
+    "check:seo": "node scripts/check-seo.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "marked": "^18.1.1"

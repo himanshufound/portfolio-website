@@ -6,7 +6,7 @@ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let saved=new Set(get("library-saved",[]));
 let visitor=get("library-visitor",null)||crypto.randomUUID();put("library-visitor",visitor);
 const query=new URLSearchParams(location.search);
-const source=query.get("utm_source")||(/instagram/.test(document.referrer)?"instagram":/youtube/.test(document.referrer)?"youtube":"direct");
+const source=globalThis.portfolioAttribution?.current() || "direct";
 async function api(payload){const r=await fetch("/api/library",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...payload,visitor,source})});const d=await r.json();if(!r.ok)throw Error(d.error||"Please try again.");return d}
 function event(kind,resource=""){api({action:"event",kind,resource}).catch(()=>{})}
 function update(){
