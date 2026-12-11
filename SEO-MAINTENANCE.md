@@ -19,3 +19,8 @@ Connect the Google account with ownership of himanshufr.me at https://search.goo
 - Use the same portfolio URL and identity on GitHub, Instagram and LinkedIn.
 - Request relevant university/hackathon or partner mentions only with owner approval; no paid link schemes.
 - Track referring domain quality and landing pages rather than raw counts.
+
+## Referral QA (11 December 2026)
+- Source is a coarse, allowlisted label, with paid-search identifiers taking precedence over campaign source. Unknown campaign names are grouped rather than retained; the raw referrer is never stored by this classifier. Same-tab navigation preserves the most recent external/campaign label; a missing referrer cannot establish a new attribution.
+- Run npm run build && npm test. The local HTTP preview uses the real Pages handlers with isolated in-memory SQLite, not the production D1 database. It verifies static routes, gating, unlock, secure cookie attributes, session retrieval, logged clicks, trending, authenticated analytics, source counts and logout. Browser cookie behavior on a hosted Cloudflare preview still requires verification.
+- New blog drafts must remain draft: true until editorial approval; the test checks they are excluded from HTML, sitemap and RSS and verifies their internal links.

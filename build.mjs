@@ -16,7 +16,7 @@ const OUT = "dist";
 // The only repo-root entries that get published. An allowlist, so private or scratch files
 // dropped in the folder (invoices, notes, CSVs) never reach dist/. Add new public files here.
 const PUBLIC = [
-  "index.html", "zh.html", "styles.css", "script.js", "demos.js", "motion.js", "prose.css",
+  "index.html", "zh.html", "styles.css", "script.js", "demos.js", "motion.js", "attribution.js", "prose.css",
   "work-with-me.css", "work-with-me.js", "resources.css", "resources.js", "resource-analytics.js", "resource-analytics.css",
   "favicon.svg", "apple-touch-icon.png", "resume.pdf", "robots.txt", "llms.txt", "_redirects", "_headers",
   "fonts", "images",
@@ -101,6 +101,7 @@ const v = {
   styles: hash("styles.css"),
   prose: hash("prose.css"),
   motion: hash("motion.js"),
+  attribution: hash("attribution.js"),
 };
 
 const NAV = [
@@ -138,6 +139,7 @@ function layout({ title, description, urlPath, body, type = "website", assets, m
     <link rel="stylesheet" href="/prose.css?v=${v.prose}" />${
       assets ? `\n    <link rel="stylesheet" href="/${assets}.css?v=${hash(`${assets}.css`)}" />` : ""
     }
+    <script src="/attribution.js?v=${v.attribution}" defer></script>
     <script src="/motion.js?v=${v.motion}" defer></script>${
       assets ? `\n    <script src="/${assets}.js?v=${hash(`${assets}.js`)}" defer></script>` : ""
     }
