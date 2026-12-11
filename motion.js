@@ -5,6 +5,26 @@
 (() => {
   "use strict";
 
+  // Keep only a coarse attribution label for this browser tab, not the referrer URL.
+  try {
+    const q = new URLSearchParams(location.search);
+    const ref = document.referrer ? new URL(document.referrer) : null;
+    const host = ref?.hostname.toLowerCase() || "";
+    const external = !!ref && ref.origin !== location.origin;
+    const campaign = (q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,32);
+    let source = campaign || (q.has("gclid") || q.has("msclkid") ? "paid-search" : "");
+    if (!source && external) {
+      if (/^(?:www\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(host)) source = "google-search-referral";
+      else if (/(^|\.)bing\.com$/.test(host)) source = "bing-search-referral";
+      else if (/(^|\.)duckduckgo\.com$/.test(host)) source = "duckduckgo-referral";
+      else if (/(^|\.)instagram\.com$/.test(host)) source = "instagram";
+      else if (/(^|\.)youtube\.com$/.test(host)) source = "youtube";
+      else source = "external-referral";
+    }
+    if (source) sessionStorage.setItem("portfolio-traffic-source", source);
+    else if (!sessionStorage.getItem("portfolio-traffic-source")) sessionStorage.setItem("portfolio-traffic-source","direct");
+  } catch { /* browsing with storage disabled still works */ }
+
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

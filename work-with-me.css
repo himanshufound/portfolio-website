@@ -826,3 +826,60 @@
 .work-with-me .site-foot {
   margin-top: 80px;
 }
+
+/* Helpful, indexable service examples and questions, using existing site colors/type. */
+.wm-details {
+  margin: clamp(48px, 8vw, 100px) 0;
+}
+.wm-details__lead {
+  max-width: 66ch;
+  margin: -12px 0 24px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.wm-details__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.wm-detail, .wm-faq details {
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: clamp(18px, 3vw, 26px);
+}
+.wm-detail h3 {
+  font: 500 1.45rem/1.2 "Fraunces", serif;
+}
+.wm-detail h3 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wm-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+.wm-detail p, .wm-faq p {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.wm-faq {
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+.wm-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.wm-faq summary:focus-visible, .wm-detail a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .wm-details__grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -160,6 +160,7 @@ ${NAV.map(([href, label]) => `        <a href="${href}"${href === urlPath ? ' ar
     <main class="${mainClass}">
 ${body}
       <footer class="site-foot">
+        <a href="/projects">projects</a>
         <a href="/blog">blog</a>
         <a href="/resources">resources</a>
         <a href="/work-with-me">work with me</a>
@@ -248,13 +249,14 @@ ${NEWSLETTER}`,
 write(
   "blog.html",
   layout({
-    title: `Blog — ${AUTHOR}`,
-    description: "Notes on building fast websites, small AI automations, and the tools behind them.",
+    title: `AI Coding & Automation Blog — ${AUTHOR}`,
+    description: "Practical tutorials on Claude Code, AI agents, automation and building useful web products, written by Himanshu Rawat.",
     urlPath: "/blog",
     jsonld: [breadcrumbs([["Home", "/"], ["Blog", "/blog"]])],
     body: `      <header>
         <p class="section-tag">blog</p>
         <h1 class="page__title">Notes from building in public.</h1>
+        <div class="prose"><p>Practical guides for using AI coding tools, developing useful products and automating work. I write about how systems work, what to check before you run them and what to do when something breaks.</p><p>Looking for the tools featured in my videos? Browse the <a href="/resources">AI resource library</a>, or explore my <a href="/projects">project case studies</a> for examples of product development.</p></div>
       </header>
       <ul class="post-list">
 ${posts
@@ -289,6 +291,7 @@ for (const { f, slug, meta, html } of pages) {
         urlPath: `/${slug}`,
         noindex: meta.noindex,
         body: html,
+        jsonld: slug === "work-with-me" ? [{ "@context": "https://schema.org", "@type": "Service", name: meta.title, description: meta.description, serviceType: "AI automation and custom web design", provider: PERSON, url: SITE + "/work-with-me" }, breadcrumbs([["Home", "/"], ["Work with me", "/work-with-me"]])] : [],
         assets: slug,
         mainClass: slug,
       }),
@@ -313,6 +316,67 @@ ${html}
   );
 }
 
+// 3a. Project case studies -> /projects/<slug>. Markdown and metadata stay in one source file.
+const readCollection = (directory) => fs.existsSync(directory)
+  ? fs.readdirSync(directory).filter(f => f.endsWith(".md")).sort().map(f => ({
+    file: `${directory}/${f}`, slug: f.replace(/\.md$/, ""), ...parse(`${directory}/${f}`),
+  })).filter(p => !p.meta.draft)
+  : [];
+const projects = readCollection("content/projects");
+for (const {slug, meta, html} of projects) {
+  const urlPath = `/projects/${slug}`;
+  write(`projects/${slug}.html`, layout({
+    title: `${meta.title} — ${AUTHOR}`, description: meta.description, urlPath, noindex: meta.noindex,
+    jsonld: [breadcrumbs([["Home", "/"], ["Projects", "/projects"], [meta.title, urlPath]])],
+    body: `<article class="post"><p class="section-tag"><a href="/projects">projects</a> &middot; case study</p>
+      <h1 class="page__title">${esc(meta.heading || meta.title)}</h1>
+      <div class="prose">${html}<p><a href="/projects">More project case studies</a> &middot; <a href="/work-with-me">Work with me</a></p></div></article>`,
+  }));
+}
+write("projects.html", layout({
+  title: `AI Product & Web Development Case Studies — ${AUTHOR}`,
+  description: "Explore AI product development, web projects and hackathon work by Himanshu Rawat, including the problems, approaches and lessons behind each project.",
+  urlPath: "/projects",
+  jsonld: [breadcrumbs([["Home", "/"], ["Projects", "/projects"]])],
+  body: `<header><p class="section-tag">projects</p><h1 class="page__title">Projects and case studies.</h1>
+    <div class="prose"><p>A closer look at the ideas, constraints and work behind the projects in my portfolio. Each case study explains what the project aims to solve, how it was approached and what can be learned from it.</p></div></header>
+    <ul class="post-list">${projects.filter(p => !p.meta.noindex).map(p => `<li><a href="/projects/${esc(p.slug)}"><span class="post-list__title">${esc(p.meta.title)}</span><span class="post-list__desc">${esc(p.meta.description)}</span></a></li>`).join("")}</ul>
+    <div class="prose"><p><a href="/#work">Back to the portfolio</a> &middot; <a href="/work-with-me">Work with me</a></p></div>`,
+}));
+
+// 3b. Only resources with an authored, reviewed guide receive a search landing page.
+// The gated catalog destinations are intentionally never included in public HTML.
+const resourceGuides = readCollection("content/resource-guides").filter(p => !p.meta.noindex);
+const resourcesBySlug = new Map(resources.map(r => [r.slug, r]));
+for (const guide of resourceGuides) {
+  if (!resourcesBySlug.has(guide.slug)) throw new Error(`Unknown resource guide slug: ${guide.slug}`);
+}
+const guideBySlug = new Map(resourceGuides.map(guide => [guide.slug, guide]));
+for (const {slug, meta, html} of resourceGuides) {
+  const r = resourcesBySlug.get(slug);
+  const m = resourceMeta[slug] || {};
+  const urlPath = `/resources/${slug}`;
+  const imagePath = `images/resources/${slug}.jpg`;
+  const cover = fs.existsSync(imagePath) ? `<figure><img src="/${imagePath}" alt="Cover from the ${esc(r.title)} video" width="360" height="640" loading="lazy" decoding="async"><figcaption>Resource video cover</figcaption></figure>` : "";
+  const relatedPost = {skills:"reduce-ai-coding-token-usage", "claude-wrapped":"understand-ai-coding-usage", wifi:"diagnose-slow-wifi-with-ai"}[slug];
+  const relatedArticle = posts.find(p => p.slug === relatedPost);
+  const related = resourceGuides.filter(p => p.slug !== slug && (resourceMeta[p.slug]?.categories || []).some(c => (m.categories || []).includes(c))).slice(0, 3);
+  write(`resources/${slug}.html`, layout({
+    title: `${meta.title} — ${AUTHOR}`, description: meta.description, urlPath, type: "article",
+    jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: meta.title, description: meta.description, author: PERSON, mainEntityOfPage: SITE + urlPath, inLanguage: "en" }, breadcrumbs([["Home", "/"], ["Resources", "/resources"], [meta.title, urlPath]])],
+    body: `<article class="post"><p class="section-tag"><a href="/resources">resources</a> &middot; ${esc(r.type)}</p>
+      <h1 class="page__title">${esc(meta.heading || meta.title)}</h1>
+      <div class="prose"><p>By <a href="/">Himanshu Rawat</a></p>${cover}${html}
+      ${m.affiliate ? '<p>Affiliate disclosure: I may earn a commission if you use the resource link.</p>' : ''}
+      <h2>Get the resource</h2><p>The links featured in the video are available in the library. If you have already unlocked your access, the same library session applies.</p>
+      <p><a class="btn btn--primary" href="/resources#${esc(slug)}">Open resource in library &rarr;</a></p>
+      ${related.length ? `<h2>Related resources</h2><ul>${related.map(p => `<li><a href="/resources/${esc(p.slug)}">${esc(p.meta.title)}</a></li>`).join("")}</ul>` : ""}
+      <p><a href="/resources">Browse all AI resources</a> &middot; <a href="/blog">Read AI tutorials</a></p>
+      ${relatedArticle ? `<p>Further reading: <a href="/blog/${esc(relatedArticle.slug)}">${esc(relatedArticle.title)}</a></p>` : ""}
+      </div></article>`,
+  }));
+}
+
 const resourceCards = resources.map((r, i) => {
   const m = resourceMeta[r.slug] || {};
   const cover = fs.existsSync(`images/resources/${r.slug}.jpg`) ? `/images/resources/${r.slug}.jpg?v=${hash(`images/resources/${r.slug}.jpg`)}` : "";
@@ -322,7 +386,7 @@ const resourceCards = resources.map((r, i) => {
   return `<article class="resource-card" id="${esc(r.slug)}" data-date="${esc(m.date || "")}" data-categories="${esc((m.categories || ["Other"]).join("|"))}" data-price="${esc(m.price || "Check provider")}" data-search="${esc([r.title,r.description,r.type,m.keywords,...(m.categories||[]),...links.map(l=>l.label)].join(" "))}" data-order="${i}">
   <div class="resource-cover">${videos.length ? `<a class="watch-cover" href="${esc(videos[0][1])}" target="_blank" rel="noopener noreferrer">${image}<span class="watch-label">Watch video ↗</span></a>` : image}<button class="save-resource" type="button" aria-pressed="false" aria-label="Save ${esc(r.title)}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
   <div class="resource-body"><div class="resource-meta"><span>${esc((m.categories||["Other"])[0])}</span><span>${esc(m.price||"Check provider")}</span></div>
-  <h2>${esc(r.title)}</h2><p class="resource-description">${esc(r.description)}</p>
+  <h2>${guideBySlug.has(r.slug) ? `<a href="/resources/${esc(r.slug)}">${esc(r.title)}</a>` : esc(r.title)}</h2><p class="resource-description">${esc(r.description)}</p>
   <p class="resource-detail">${esc(r.type)}${m.date ? ` · ${fmtDate(new Date(m.date))}` : ""}${m.checked ? ` · Checked ${esc(m.checked)}` : ""}</p>
   <div class="video-links">${videos.map(([name,url])=>`<a class="video-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join("")}</div>
   <div class="resource-actions"><button class="unlock-resource" type="button">Get resource <span>↗</span></button><button class="share-resource" type="button" aria-label="Copy link to ${esc(r.title)}" title="Copy resource link">Copy link</button></div>
@@ -332,7 +396,7 @@ const resourceCards = resources.map((r, i) => {
 const categories = [...new Set(Object.values(resourceMeta).flatMap(m=>m.categories))].sort();
 const prices = [...new Set(Object.values(resourceMeta).map(m=>m.price))].sort();
 write("resources.html", layout({
- title: `Resource library — ${AUTHOR}`, description:"AI tools, prompts and code from Himanshu's videos.", urlPath:"/resources", assets:"resources", mainClass:"page resource-library",
+ title: `Free AI Tools, Claude Code Skills & Prompts — ${AUTHOR}`, description:"Discover curated AI tools, Claude Code skills, prompts, GitHub projects and automation tutorials from Himanshu Rawat’s videos.", urlPath:"/resources", assets:"resources", mainClass:"page resource-library",
  body:`<header class="library-intro"><div><h1>Good tools.<br><em>Better workflows.</em></h1><p>The code, prompts and tools from my videos. Find something useful, save it, and build with it.</p></div><div class="library-index"><strong>${resources.length}</strong><span>resources, and counting.</span></div></header>
  <section class="access-panel" aria-labelledby="access-heading"><div><h2 id="access-heading">One email. The whole library.</h2><p id="access-copy">Unlock all resources with one email. No account or password.</p></div><form id="library-unlock" method="post" action="/api/library"><label for="library-email">Email address</label><div class="email-row"><input id="library-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254" placeholder="you@example.com"><button class="primary-action" type="submit">Unlock all ↗</button></div><p class="fine-print">Your email is used to remember access. <a href="/disclosure">Privacy details</a>.</p></form><button type="button" id="forget-email" hidden>Change email / lock library</button><p id="access-status" role="status"></p></section>
  <section class="trending-section" aria-labelledby="trending-heading" hidden><div class="section-heading"><h2 id="trending-heading">Trending this week</h2><span>Based on real resource clicks</span></div><div id="trending-list" class="trending-list"><p>Popularity data will appear as people discover the library.</p></div></section>
@@ -395,7 +459,10 @@ const urls = [
   ["/", gitDate("index.html"), HERO_IMAGES],
   ["/zh", gitDate("zh.html"), HERO_IMAGES],
   ["/blog", latest(...posts.map((p) => p.modified))],
-  ["/resources", gitDate("content/resources.mjs")],
+  ["/resources", latest(gitDate("content/resources.mjs"), ...resourceGuides.map(p => gitDate(p.file)))],
+  ["/projects", latest(...projects.map(p => gitDate(p.file)))],
+  ...projects.filter(p => !p.meta.noindex).map(p => [`/projects/${p.slug}`, gitDate(p.file)]),
+  ...resourceGuides.map(p => [`/resources/${p.slug}`, gitDate(p.file)]),
   ...pages.filter((p) => !p.meta.noindex).map((p) => [`/${p.slug}`, gitDate(`content/pages/${p.f}`)]),
   ...posts.map((p) => [`/blog/${p.slug}`, p.modified]),
 ];
