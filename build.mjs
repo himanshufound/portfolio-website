@@ -18,6 +18,7 @@ const OUT = "dist";
 const PUBLIC = [
   "index.html", "zh.html", "styles.css", "script.js", "demos.js", "motion.js", "prose.css",
   "work-with-me.css", "work-with-me.js", "resources.css", "resources.js", "resource-analytics.js", "resource-analytics.css",
+  "shenzhen.css", "shenzhen.js",
   "favicon.svg", "apple-touch-icon.png", "resume.pdf", "robots.txt", "llms.txt", "_redirects", "_headers",
   "fonts", "images",
 ];
