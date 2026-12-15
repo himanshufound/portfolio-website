@@ -1,6 +1,16 @@
 // Add one entry per video resource. Only the public fields are rendered at build time.
 export const resources = [
   {
+    slug: "cli-anything",
+    title: "CLI-Anything",
+    description: "Give coding agents a command-line interface for supported desktop apps. Install the underlying app first; support varies.",
+    type: "GitHub repository + CLI Hub",
+    links: [
+      { label: "Open CLI-Anything on GitHub", url: "https://github.com/HKUDS/CLI-Anything" },
+      { label: "Browse CLI Hub", url: "https://clianything.cc/" },
+    ],
+  },
+  {
     slug: "claude-wrapped",
     title: "Claude Code Wrapped 2026",
     description: "Generate your coding year in review from retained local session logs. Run npx ai-wrapped@latest in your terminal, choose the 2026 recap, and export a share card. Older logs may be missing; sharing is optional.",
