@@ -108,6 +108,7 @@ const NAV = [
   ["/#work", "work"],
   ["/blog", "blog"],
   ["/resources", "resources"],
+  ["/shenzhen", "shenzhen lab"],
   ["/work-with-me", "work with me"],
 ];
 
