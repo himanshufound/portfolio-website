@@ -29,3 +29,105 @@ Object.assign(resourceMeta.skills,{videos:{Instagram:"https://www.instagram.com/
 resourceMeta["one-piece"].videos.YouTube="https://www.youtube.com/shorts/gZAig33DBs0";
 Object.assign(resourceMeta.arena,{videos:{...resourceMeta.arena.videos,Instagram:"https://www.instagram.com/reel/Dgpnz-mSj0M/"}});
 Object.assign(resourceMeta["beomap-lab"],{videos:{...resourceMeta["beomap-lab"].videos,YouTube:"https://www.youtube.com/shorts/Mqq3gw6U1Yc"}});
+
+// Resource cards for verified published videos, added 2026-12-18.
+Object.assign(resourceMeta, {
+  "ecc": {
+    "date": "2026-12-18",
+    "categories": [
+      "Claude Code",
+      "AI Agents"
+    ],
+    "price": "Open source",
+    "keywords": "ecc skills",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/DhDL3txABDc/"
+    }
+  },
+  "music": {
+    "date": "2026-12-18",
+    "categories": [
+      "Productivity"
+    ],
+    "price": "Open source",
+    "keywords": "mochy music",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/Dg40qygyzkB/"
+    }
+  },
+  "instagram": {
+    "date": "2026-12-18",
+    "categories": [
+      "Claude Code",
+      "Video & Animation"
+    ],
+    "price": "Open source",
+    "keywords": "instagram agent skill",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/Dg2be7_uzT4/",
+      "YouTube": "https://www.youtube.com/shorts/L9taWJbW9j0"
+    }
+  },
+  "gsap": {
+    "date": "2026-12-18",
+    "categories": [
+      "Vibe Coding",
+      "Video & Animation"
+    ],
+    "price": "Free",
+    "keywords": "gsap showcase",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/Dg7fg5zSNDs/"
+    }
+  },
+  "battle": {
+    "date": "2026-12-18",
+    "categories": [
+      "Vibe Coding",
+      "Video & Animation"
+    ],
+    "price": "Free",
+    "keywords": "claude vs. chatgpt: code animation",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/DgsHs-oylpk/",
+      "YouTube": "https://www.youtube.com/shorts/0lsp80JgqJQ"
+    }
+  },
+  "animation": {
+    "date": "2026-12-18",
+    "categories": [
+      "Claude Code",
+      "Video & Animation"
+    ],
+    "price": "Open source",
+    "keywords": "six claude animation skills",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/DgtLd8wupXT/"
+    }
+  },
+  "town": {
+    "date": "2026-12-18",
+    "categories": [
+      "Claude Code",
+      "Video & Animation"
+    ],
+    "price": "Open source",
+    "keywords": "in this town: roblox-style story skill",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/Dgv5YVeSA4F/",
+      "YouTube": "https://www.youtube.com/shorts/OXIuMlDU4tE"
+    }
+  },
+  "gojo": {
+    "date": "2026-12-18",
+    "categories": [
+      "Vibe Coding",
+      "Video & Animation"
+    ],
+    "price": "Open source",
+    "keywords": "jujutsu kaisen: gojo animation in code",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/DgzgBw9SOuT/"
+    }
+  }
+});
