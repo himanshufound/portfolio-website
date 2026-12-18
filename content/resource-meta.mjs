@@ -133,3 +133,30 @@ Object.assign(resourceMeta, {
 });
 
 Object.assign(resourceMeta, {"astra-63-showcase":{"date":"2026-12-18","categories":["Vibe Coding","Video & Animation"],"price":"Free","keywords":"astra 6.3 creator demos games animations code showcase","videos":{"Instagram":"https://www.instagram.com/reel/DhFTyCxIFvd/"}}});
+
+// Verified public posts, 2026-12-18.
+Object.assign(resourceMeta, {
+  "openmausbot": {
+    "date": "2026-12-18",
+    "categories": [
+      "AI Agents",
+      "Automation"
+    ],
+    "price": "Open source",
+    "keywords": "openmausbot bots workspaces",
+    "videos": {
+      "Instagram": "https://www.instagram.com/reel/DhFw2I7s4gb/"
+    }
+  },
+  "png-hidden-message": {
+    "date": "2026-12-18",
+    "categories": [
+      "Vibe Coding"
+    ],
+    "price": "Free",
+    "keywords": "png metadata text chunks",
+    "videos": {
+      "YouTube": "https://www.youtube.com/shorts/CPFWjzAdFGI"
+    }
+  }
+});
