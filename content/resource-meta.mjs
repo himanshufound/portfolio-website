@@ -131,3 +131,5 @@ Object.assign(resourceMeta, {
     }
   }
 });
+
+Object.assign(resourceMeta, {"astra-63-showcase":{"date":"2026-12-18","categories":["Vibe Coding","Video & Animation"],"price":"Free","keywords":"astra 6.3 creator demos games animations code showcase","videos":{"Instagram":"https://www.instagram.com/reel/DhFTyCxIFvd/"}}});
